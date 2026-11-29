@@ -8,7 +8,7 @@
 // ============================================================================
 
 // Naikkan versi ini setiap kali Anda mengunggah pembaruan tampilan ke GitHub
-const CACHE_VERSION = 'perf-ops-v1.0.0';
+const CACHE_VERSION = 'perf-ops-v1.0.1';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
