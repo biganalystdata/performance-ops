@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Ikon PWA — Performance Ops</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #64748B; margin-bottom: 24px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    canvas { max-width: 100%; height: auto; border-radius: 12px; margin-bottom: 8px; }
+    .name { font-size: 13px; font-weight: 600; word-break: break-all; }
+    button {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generator Ikon Performance Ops</h1>
+  <p>Klik tombol di bawah untuk mengunduh keempat file PNG ikon PWA (kotak navy <code>#0F172A</code> berhuruf <strong>PO</strong>), lalu simpan semuanya ke dalam folder <code>icons/</code>.</p>
+  <div class="grid" id="preview"></div>
+  <button type="button" id="btn-download-all">Unduh Semua Ikon PNG</button>
+
+  <script>
+    const ICONS = [
+      { filename: 'icon-192.png', size: 192, maskable: false },
+      { filename: 'icon-512.png', size: 512, maskable: false },
+      { filename: 'icon-512-maskable.png', size: 512, maskable: true },
+      { filename: 'apple-touch-icon.png', size: 180, maskable: false }
+    ];
+
+    const canvases = [];
+    const preview = document.getElementById('preview');
+
+    function renderIcon({ filename, size, maskable }) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Latar belakang navy #0F172A
+      ctx.fillStyle = '#0F172A';
+      if (maskable) {
+        ctx.fillRect(0, 0, size, size);
+      } else {
+        const radius = Math.round(size * 0.18);
+        ctx.beginPath();
+        ctx.moveTo(radius, 0);
+        ctx.lineTo(size - radius, 0);
+        ctx.quadraticCurveTo(size, 0, size, radius);
+        ctx.lineTo(size, size - radius);
+        ctx.quadraticCurveTo(size, size, size - radius, size);
+        ctx.lineTo(radius, size);
+        ctx.quadraticCurveTo(0, size, 0, size - radius);
+        ctx.lineTo(0, radius);
+        ctx.quadraticCurveTo(0, 0, radius, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Huruf "PO" putih di tengah (untuk maskable diberi safe-zone lebih kecil)
+      ctx.fillStyle = '#FFFFFF';
+      const fontSize = Math.round(size * (maskable ? 0.36 : 0.44));
+      ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('PO', size / 2, size / 2 + size * 0.02);
+
+      const card = document.createElement('div');
+      card.className = 'item';
+      const label = document.createElement('div');
+      label.className = 'name';
+      label.textContent = `${filename} (${size}×${size})`;
+      card.appendChild(canvas);
+      card.appendChild(label);
+      preview.appendChild(card);
+
+      canvases.push({ filename, canvas });
+    }
+
+    ICONS.forEach(renderIcon);
+
+    document.getElementById('btn-download-all').addEventListener('click', () => {
+      canvases.forEach(({ filename, canvas }, idx) => {
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.download = filename;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        }, idx * 250);
+      });
+    });
+  </script>
+</body>
+</html>

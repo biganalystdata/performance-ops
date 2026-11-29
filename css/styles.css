@@ -1,0 +1,1133 @@
+/* ==========================================================================
+   FILE: css/styles.css
+   DESKRIPSI: Desain Mobile-First (dasar 360px) untuk PWA Performance Ops.
+              - < 768px: Form 1 kolom, Bottom Bar dengan safe-area.
+              - >= 768px: Form 2 kolom, Sidebar kiri.
+              - Area sentuh tombol, input, checkbox, menu minimal 48x48px.
+              - Font input minimal 16px (mencegah zoom otomatis di iOS).
+   ========================================================================== */
+
+:root {
+  --navy: #0F172A;
+  --navy-hover: #1E293B;
+  --bg: #F8FAFC;
+  --sidebar-bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --input-bg: #F8FAFC;
+  --border: #E2E8F0;
+  --border-focus: #0F172A;
+  --text: #0F172A;
+  --text-secondary: #64748B;
+  --green: #059669;
+  --blue: #2563EB;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --amber: #D97706;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-dropdown: 0 10px 24px rgba(15, 23, 42, 0.12);
+  --header-h: 64px;
+  --bottom-bar-h: 64px;
+  --sidebar-w: 256px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   LOGO & SPINNER
+   ========================================================================== */
+.logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.logo-box--lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 24px;
+}
+
+.logo-box--sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+.spinner--lg {
+  width: 28px;
+  height: 28px;
+  border-color: rgba(15, 23, 42, 0.15);
+  border-top-color: var(--navy);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   SPLASH SCREEN
+   ========================================================================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.splash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.splash-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.splash-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   BANNER OFFLINE & BANNER INSTALASI
+   ========================================================================== */
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.install-banner {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 900;
+}
+
+.install-banner__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.install-banner__text {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.install-banner__text strong {
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.install-banner__text span {
+  color: var(--text-secondary);
+}
+
+.install-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   HALAMAN LOGIN (Gambar 1)
+   ========================================================================== */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 32px 24px 24px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.login-error-box {
+  background: var(--red-bg);
+  border: 1px solid #FECACA;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+}
+
+.login-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   STATUS ONLINE / OFFLINE
+   ========================================================================== */
+.status-pill, .user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot--online {
+  background: var(--green);
+}
+
+.status-dot--offline {
+  background: var(--red);
+}
+
+/* ==========================================================================
+   KERANGKA APLIKASI (HEADER, SIDEBAR, BOTTOM BAR, MAIN)
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  display: none; /* Disembunyikan di ponsel sesuai spesifikasi */
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+.btn-logout {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn-logout:hover {
+  background: var(--sidebar-bg);
+}
+
+.btn-logout:active {
+  transform: scale(0.97);
+}
+
+.btn-logout__text {
+  display: none; /* Di ponsel Logout menjadi ikon saja */
+}
+
+/* Body container */
+.app-body {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar kiri (hanya tampil >= 768px) */
+.app-sidebar {
+  display: none;
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px;
+  flex-shrink: 0;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  padding: 0 12px 10px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.nav-item:hover {
+  background: #E2E8F0;
+  color: var(--navy);
+}
+
+.nav-item:active {
+  transform: scale(0.98);
+}
+
+.nav-item__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+}
+
+.nav-icon--active {
+  display: none;
+}
+
+.nav-item.is-active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.nav-item.is-active .nav-active-dot {
+  opacity: 1;
+}
+
+.nav-item.is-active .nav-icon--inactive,
+.bottom-nav-item.is-active .nav-icon--inactive {
+  display: none;
+}
+
+.nav-item.is-active .nav-icon--active,
+.bottom-nav-item.is-active .nav-icon--active {
+  display: inline-block;
+}
+
+/* Main content */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px) + 28px);
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Bottom Bar (< 768px) dengan safe-area */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 850;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  gap: 8px;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  min-height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.97);
+}
+
+.bottom-nav-item.is-active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   HEADER HALAMAN & FORM CARD
+   ========================================================================== */
+.page-header {
+  margin-bottom: 18px;
+}
+
+.page-header--split {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.page-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+  margin-top: 6px;
+}
+
+.page-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0 20px;
+}
+
+.category-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.category-select {
+  min-width: 170px;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 16px; /* Minimal 16px agar nyaman & tidak auto-zoom di iOS */
+  color: var(--text);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.form-input--locked {
+  background-color: #F1F5F9;
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.form-input--with-icon-right {
+  padding-right: 42px;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: 14px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.form-input.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--red);
+  background-color: var(--red-bg);
+}
+
+.field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  min-height: 16px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* Input angka dengan akhiran satuan & tombol titik "." 48x48px */
+.decimal-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.input-suffix-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.input-suffix-wrap .form-input {
+  padding-right: 78px;
+}
+
+.input-suffix {
+  position: absolute;
+  right: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-dot {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: var(--sidebar-bg);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn-dot:hover {
+  background: #E2E8F0;
+}
+
+.btn-dot:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   SEARCH BAR (COMBOBOX)
+   ========================================================================== */
+.combobox {
+  position: relative;
+}
+
+.combobox-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-dropdown);
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.combobox-item {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.combobox-item:last-child {
+  border-bottom: none;
+}
+
+.combobox-item:hover,
+.combobox-item.is-highlighted {
+  background: #EFF6FF;
+  color: var(--navy);
+}
+
+.combobox-empty {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+}
+
+.match-highlight {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ==========================================================================
+   TOMBOL AKSI FORM
+   ========================================================================== */
+.form-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 22px 0 18px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-input);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--navy-hover);
+}
+
+.btn--outline {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--sidebar-bg);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--sm {
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   SKELETON SCREEN
+   ========================================================================== */
+.skeleton-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.skeleton-line,
+.skeleton-field {
+  background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-line--title { height: 28px; width: 200px; }
+.skeleton-line--sub { height: 16px; width: 280px; max-width: 100%; }
+.skeleton-field { height: 56px; width: 100%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   MODAL KONFIRMASI & TOAST
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.modal-msg {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.toast-container {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: var(--navy);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toast--success { background: var(--green); }
+.toast--error { background: var(--red); }
+.toast--info { background: var(--navy); }
+
+.toast-action {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   BREAKPOINT TABLET & DESKTOP (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .app-header {
+    padding: 0 24px;
+  }
+
+  .header-subtitle {
+    display: block;
+  }
+
+  .btn-logout__text {
+    display: inline;
+  }
+
+  .user-name {
+    max-width: 180px;
+  }
+
+  .app-sidebar {
+    display: block;
+  }
+
+  .bottom-bar {
+    display: none;
+  }
+
+  .app-main {
+    padding: 28px 32px 48px;
+  }
+
+  .page-header--split {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .form-card {
+    padding: 28px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .form-actions .btn {
+    min-width: 120px;
+  }
+
+  .toast-container {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    max-width: 400px;
+  }
+}

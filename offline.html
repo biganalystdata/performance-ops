@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tidak Ada Koneksi — Performance Ops</title>
+  <meta name="theme-color" content="#0F172A">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 100%);
+      color: #0F172A;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      max-width: 400px;
+      width: 100%;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p { font-size: 14px; color: #64748B; line-height: 1.6; margin-bottom: 24px; }
+    button {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">PO</div>
+    <h1>Tidak Ada Koneksi Internet</h1>
+    <p>Aplikasi Performance Ops membutuhkan koneksi internet aktif untuk menyimpan data produksi ke server. Periksa Wi-Fi atau paket data Anda lalu coba muat ulang.</p>
+    <button type="button" onclick="window.location.reload()">Coba Muat Ulang</button>
+  </main>
+</body>
+</html>
