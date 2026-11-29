@@ -5,6 +5,8 @@
 //            satuan otomatis dari PROSES, validasi angka desimal titik + tombol
 //            ".", hitung CAPAIAN Cutting live, tanggal WIB, dan kirim aman
 //            dengan clientId UUID.
+//            PEMBARUAN: Kolom WAKTU BREAK & KETERANGAN BREAK pada Non Cutting
+//            bersifat OPSIONAL (boleh dikosongkan).
 // ============================================================================
 
 (function () {
@@ -268,7 +270,6 @@
 
     input.addEventListener('focus', () => {
       renderList();
-      // Pastikan daftar tidak tertutup keyboard ponsel
       setTimeout(() => {
         input.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 150);
@@ -395,9 +396,12 @@
     return { ok: true, value: num };
   }
 
-  function validateIntegerInput(rawValue, minVal) {
+  function validateIntegerInput(rawValue, minVal, allowEmpty = false) {
     const val = rawValue.trim();
-    if (!val) return { ok: false, msg: 'Kolom wajib diisi.' };
+    if (!val) {
+      if (allowEmpty) return { ok: true, value: null };
+      return { ok: false, msg: 'Kolom wajib diisi.' };
+    }
     if (val.startsWith('-')) {
       return { ok: false, msg: 'Angka negatif tidak diperbolehkan.' };
     }
@@ -411,7 +415,6 @@
     return { ok: true, value: num };
   }
 
-  // Format angka hasil bagi maksimal 2 desimal dengan titik (45/3=15, 50/3=16.67, 45.5/3=15.17)
   function formatCuttingCapaian(totalGelar, mpPerMeja) {
     const rounded = Math.round((totalGelar / mpPerMeja) * 100) / 100;
     return String(rounded);
@@ -423,7 +426,7 @@
     const capaianInput = document.getElementById('ct-capaian');
 
     const gelarCheck = validateDecimalInput(gelarRaw);
-    const mpCheck = validateIntegerInput(mpRaw, 1);
+    const mpCheck = validateIntegerInput(mpRaw, 1, false);
 
     if (gelarCheck.ok && mpCheck.ok) {
       capaianInput.value = formatCuttingCapaian(gelarCheck.value, mpCheck.value);
@@ -432,7 +435,6 @@
     }
   }
 
-  // Tombol "." (48x48px) di samping input desimal
   function initDotButtons() {
     document.querySelectorAll('.btn-dot').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -536,7 +538,6 @@
             ? 'Akses ditolak oleh server.'
             : (err && err.message) || 'Gagal menyimpan data.';
 
-      // Pertahankan isian dan tampilkan tombol "Coba lagi" dengan client_id yang sama
       window.AppUI.showToast(msg, 'error', {
         actionText: 'Coba lagi',
         onAction: () => submitForm(formKey, table, payload, saveBtn, onReset)
@@ -555,7 +556,8 @@
     const proses = document.getElementById('nc-proses').value.trim();
     const capaianRes = validateDecimalInput(document.getElementById('nc-capaian').value);
     const jam = document.getElementById('nc-jam').value.trim();
-    const breakRes = validateIntegerInput(document.getElementById('nc-break').value, 0);
+    // WAKTU BREAK dan KETERANGAN BREAK bersifat OPSIONAL (allowEmpty = true)
+    const breakRes = validateIntegerInput(document.getElementById('nc-break').value, 0, true);
     const ketBreak = document.getElementById('nc-ket-break').value.trim();
 
     if (!comboboxes['nc-operator'].isValidValue(op)) {
@@ -582,8 +584,9 @@
       setFieldError('nc-break', breakRes.msg);
       valid = false;
     }
-    if (!comboboxes['nc-ket-break'].isValidValue(ketBreak)) {
-      setFieldError('nc-ket-break', 'Pilih keterangan break dari daftar.');
+    // Jika KETERANGAN BREAK diisi, pastikan nilainya ada di daftar master
+    if (ketBreak && !comboboxes['nc-ket-break'].isValidValue(ketBreak)) {
+      setFieldError('nc-ket-break', 'Pilih keterangan break dari daftar atau kosongkan.');
       valid = false;
     }
 
@@ -599,7 +602,7 @@
       capaian: capaianRes.value,
       jam_ke: jam,
       waktu_break: breakRes.value,
-      keterangan_break: ketBreak,
+      keterangan_break: ketBreak || null,
       client_id: getClientId('non_cutting')
     };
 
@@ -615,7 +618,7 @@
     const line = document.getElementById('ct-line').value.trim();
     const proses = document.getElementById('ct-proses').value.trim();
     const gelarRes = validateDecimalInput(document.getElementById('ct-total-gelar').value);
-    const mpRes = validateIntegerInput(document.getElementById('ct-mp').value, 1);
+    const mpRes = validateIntegerInput(document.getElementById('ct-mp').value, 1, false);
 
     if (!comboboxes['ct-operator'].isValidValue(op)) {
       setFieldError('ct-operator', 'Pilih nama operator dari daftar.');
@@ -643,7 +646,6 @@
       return;
     }
 
-    // Catatan: kolom 'capaian' TIDAK dikirim; dihitung otomatis oleh database (generated column)
     const payload = {
       nama_operator: op,
       line,
@@ -726,7 +728,6 @@
 
     initDotButtons();
 
-    // Validasi realtime koma/desimal & hitung CAPAIAN Cutting
     document.getElementById('nc-capaian').addEventListener('input', (e) => {
       if (e.target.value.includes(',')) {
         setFieldError('nc-capaian', 'Gunakan titik untuk desimal, contoh 12.5');
@@ -762,7 +763,6 @@
     document.getElementById('btn-tc-reset').addEventListener('click', resetTcForm);
 
     updateAllDateInputs();
-    // Periksa pergantian hari otomatis setiap 60 detik
     setInterval(updateAllDateInputs, 60000);
   }
 
