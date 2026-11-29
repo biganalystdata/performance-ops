@@ -12,7 +12,7 @@
 window.APP_CONFIG = {
   // 1. Project URL dari Supabase Dashboard -> Settings -> API Keys / Data API
   //    Contoh: 'https://abcdefghijklmno.supabase.co'
-  SUPABASE_URL: 'https://hcvogtrnyolmqablddzv.supabase.co/rest/v1/',
+  SUPABASE_URL: 'https://hcvogtrnyolmqablddzv.supabase.co',
 
   // 2. Publishable Key dari Supabase Dashboard -> Settings -> API Keys
   //    Contoh: 'sb_publishable_xxxxxxxxxxxx'
