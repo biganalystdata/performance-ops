@@ -5,15 +5,14 @@
 //            satuan otomatis dari PROSES, validasi angka desimal titik + tombol
 //            ".", hitung CAPAIAN Cutting live, tanggal WIB, dan kirim aman
 //            dengan clientId UUID.
-//            PEMBARUAN: Kolom WAKTU BREAK & KETERANGAN BREAK pada Non Cutting
-//            bersifat OPSIONAL (boleh dikosongkan).
+//            PEMBARUAN: Cutting kini memiliki JAM KE- (wajib), WAKTU BREAK
+//            (opsional), dan KETERANGAN BREAK (opsional) sama seperti Non Cutting.
 // ============================================================================
 
 (function () {
   const DECIMAL_REGEX = /^\d+(\.\d{1,2})?$/;
   const INT_REGEX = /^\d+$/;
 
-  // Data master disimpan sekali per pembukaan aplikasi
   const master = {
     loaded: false,
     operators: [],
@@ -25,7 +24,6 @@
     tindakanList: []
   };
 
-  // UUID client_id per form agar tombol "Coba lagi" memakai ID yang sama
   const formClientIds = {
     non_cutting: null,
     cutting: null,
@@ -56,7 +54,6 @@
     formClientIds[formKey] = generateUuid();
   }
 
-  // Format tanggal hari ini zona Asia/Jakarta -> dd/MM/yyyy
   function getTodayJakartaFormatted() {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Jakarta',
@@ -133,7 +130,7 @@
   }
 
   function populateJamDropdowns() {
-    ['nc-jam', 'tc-jam'].forEach((selectId) => {
+    ['nc-jam', 'ct-jam', 'tc-jam'].forEach((selectId) => {
       const sel = document.getElementById(selectId);
       if (!sel) return;
       const prev = sel.value;
@@ -158,7 +155,7 @@
   }
 
   // ==========================================================================
-  // KOMPONEN SEARCH BAR (COMBOBOX) — aman dengan textContent, dukung keyboard
+  // KOMPONEN SEARCH BAR (COMBOBOX)
   // ==========================================================================
   function createHighlightedNodes(text, query) {
     const frag = document.createDocumentFragment();
@@ -339,12 +336,14 @@
     ['nc-proses', 'ct-proses', 'tc-proses'].forEach((id) => {
       comboboxes[id]?.setItems(master.prosesList);
     });
-    comboboxes['nc-ket-break']?.setItems(master.breakList);
+    ['nc-ket-break', 'ct-ket-break'].forEach((id) => {
+      comboboxes[id]?.setItems(master.breakList);
+    });
     comboboxes['tc-tindakan']?.setItems(master.tindakanList);
   }
 
   // ==========================================================================
-  // SATUAN OTOMATIS MENGIKUTI PROSES (Lookup dari master.prosesToSatuan)
+  // SATUAN OTOMATIS MENGIKUTI PROSES
   // ==========================================================================
   function updateUnitSuffix(prosesValue, unitElementId) {
     const unitEl = document.getElementById(unitElementId);
@@ -476,7 +475,7 @@
   }
 
   function resetCuttingForm() {
-    ['ct-operator', 'ct-line', 'ct-proses', 'ct-total-gelar', 'ct-mp', 'ct-capaian'].forEach((id) => {
+    ['ct-operator', 'ct-line', 'ct-proses', 'ct-total-gelar', 'ct-mp', 'ct-capaian', 'ct-jam', 'ct-break', 'ct-ket-break'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.value = '';
       clearFieldError(id);
@@ -500,7 +499,7 @@
     const ids =
       category === 'non_cutting'
         ? ['nc-operator', 'nc-line', 'nc-proses', 'nc-capaian', 'nc-jam', 'nc-break', 'nc-ket-break']
-        : ['ct-operator', 'ct-line', 'ct-proses', 'ct-total-gelar', 'ct-mp'];
+        : ['ct-operator', 'ct-line', 'ct-proses', 'ct-total-gelar', 'ct-mp', 'ct-jam', 'ct-break', 'ct-ket-break'];
 
     return ids.some((id) => {
       const el = document.getElementById(id);
@@ -556,7 +555,6 @@
     const proses = document.getElementById('nc-proses').value.trim();
     const capaianRes = validateDecimalInput(document.getElementById('nc-capaian').value);
     const jam = document.getElementById('nc-jam').value.trim();
-    // WAKTU BREAK dan KETERANGAN BREAK bersifat OPSIONAL (allowEmpty = true)
     const breakRes = validateIntegerInput(document.getElementById('nc-break').value, 0, true);
     const ketBreak = document.getElementById('nc-ket-break').value.trim();
 
@@ -584,7 +582,6 @@
       setFieldError('nc-break', breakRes.msg);
       valid = false;
     }
-    // Jika KETERANGAN BREAK diisi, pastikan nilainya ada di daftar master
     if (ketBreak && !comboboxes['nc-ket-break'].isValidValue(ketBreak)) {
       setFieldError('nc-ket-break', 'Pilih keterangan break dari daftar atau kosongkan.');
       valid = false;
@@ -619,6 +616,10 @@
     const proses = document.getElementById('ct-proses').value.trim();
     const gelarRes = validateDecimalInput(document.getElementById('ct-total-gelar').value);
     const mpRes = validateIntegerInput(document.getElementById('ct-mp').value, 1, false);
+    const jam = document.getElementById('ct-jam').value.trim();
+    // WAKTU BREAK dan KETERANGAN BREAK opsional (sama seperti Non Cutting)
+    const breakRes = validateIntegerInput(document.getElementById('ct-break').value, 0, true);
+    const ketBreak = document.getElementById('ct-ket-break').value.trim();
 
     if (!comboboxes['ct-operator'].isValidValue(op)) {
       setFieldError('ct-operator', 'Pilih nama operator dari daftar.');
@@ -640,6 +641,18 @@
       setFieldError('ct-mp', mpRes.msg);
       valid = false;
     }
+    if (!jam || !master.jamList.includes(jam)) {
+      setFieldError('ct-jam', 'Pilih jam kerja.');
+      valid = false;
+    }
+    if (!breakRes.ok) {
+      setFieldError('ct-break', breakRes.msg);
+      valid = false;
+    }
+    if (ketBreak && !comboboxes['ct-ket-break'].isValidValue(ketBreak)) {
+      setFieldError('ct-ket-break', 'Pilih keterangan break dari daftar atau kosongkan.');
+      valid = false;
+    }
 
     if (!valid) {
       window.AppUI.showToast('Periksa kembali kolom yang masih kosong atau salah.', 'info');
@@ -652,6 +665,9 @@
       proses,
       total_gelar: gelarRes.value,
       mp_per_meja: mpRes.value,
+      jam_ke: jam,
+      waktu_break: breakRes.value,
+      keterangan_break: ketBreak || null,
       client_id: getClientId('cutting')
     };
 
@@ -720,6 +736,7 @@
     initCombobox('ct-operator');
     initCombobox('ct-line');
     initCombobox('ct-proses', (val) => updateUnitSuffix(val, 'ct-gelar-unit'));
+    initCombobox('ct-ket-break');
 
     initCombobox('tc-operator');
     initCombobox('tc-line');
@@ -751,7 +768,9 @@
     });
 
     document.getElementById('nc-break').addEventListener('input', () => clearFieldError('nc-break'));
+    document.getElementById('ct-break').addEventListener('input', () => clearFieldError('ct-break'));
     document.getElementById('nc-jam').addEventListener('change', () => clearFieldError('nc-jam'));
+    document.getElementById('ct-jam').addEventListener('change', () => clearFieldError('ct-jam'));
     document.getElementById('tc-jam').addEventListener('change', () => clearFieldError('tc-jam'));
 
     document.getElementById('form-non-cutting').addEventListener('submit', handleNonCuttingSubmit);
