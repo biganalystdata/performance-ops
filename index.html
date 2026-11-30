@@ -65,13 +65,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- HALAMAN 1: LOGIN (Gambar 1)                                           -->
+  <!-- HALAMAN 1: LOGIN                                                      -->
   <!-- ===================================================================== -->
   <main id="view-login" class="login-page hidden" aria-label="Halaman Login">
     <section class="login-card">
       <div class="login-header">
         <div class="login-icon-box" aria-hidden="true">
-          <!-- Ikon gembok putih dalam kotak navy -->
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -97,7 +96,6 @@
               required
             >
             <span class="input-icon-right" aria-hidden="true">
-              <!-- Ikon orang di kanan -->
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
@@ -123,7 +121,6 @@
           <p class="field-error" id="err-login-password"></p>
         </div>
 
-        <!-- Dua checkbox bertumpuk dengan area sentuh minimal 48px -->
         <div class="login-checkboxes">
           <label class="checkbox-row" for="chk-show-password">
             <input type="checkbox" id="chk-show-password" class="checkbox-input">
@@ -153,7 +150,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- KERANGKA APLIKASI UTAMA (Gambar 2 sampai 4)                           -->
+  <!-- KERANGKA APLIKASI UTAMA                                               -->
   <!-- ===================================================================== -->
   <div id="view-app" class="app-shell hidden">
 
@@ -195,7 +192,6 @@
         <nav class="sidebar-nav">
           <button type="button" class="nav-item" data-nav="performance-ops" id="side-nav-po">
             <span class="nav-item__left">
-              <!-- Ikon grafik batang -->
               <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="20" x2="18" y2="10"></line>
                 <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -208,12 +204,10 @@
 
           <button type="button" class="nav-item" data-nav="tc-actions" id="side-nav-tc">
             <span class="nav-item__left">
-              <!-- Ikon clipboard (saat tidak aktif) -->
               <svg class="nav-icon nav-icon--inactive" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                 <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
               </svg>
-              <!-- Ikon roda gigi (saat aktif sesuai spesifikasi) -->
               <svg class="nav-icon nav-icon--active" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -247,14 +241,14 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- MENU 1: PERFORMANCE OPS (Gambar 2 Non Cutting & Gambar 3 Cutting) -->
+        <!-- MENU 1: PERFORMANCE OPS (Non Cutting & Cutting)                 -->
         <!-- =============================================================== -->
         <section id="page-performance-ops" class="page-section hidden" aria-labelledby="po-page-title">
           <div class="page-header page-header--split">
             <div>
               <h1 id="po-page-title" class="page-title">Performance Ops</h1>
               <p class="page-subtitle">Pencatatan data operasional harian lini produksi</p>
-              <p class="page-note">* Seluruh kolom wajib diisi</p>
+              <p class="page-note">* Seluruh kolom wajib diisi, kecuali Waktu Break &amp; Keterangan Break (opsional)</p>
             </div>
             <div class="category-picker">
               <label for="po-category-select" class="category-label">KATEGORI:</label>
@@ -265,7 +259,7 @@
             </div>
           </div>
 
-          <!-- FORM NON CUTTING (Gambar 2 -> po_non_cutting) -->
+          <!-- FORM NON CUTTING (po_non_cutting) -->
           <div id="card-non-cutting" class="form-card">
             <form id="form-non-cutting" novalidate>
               <div class="form-grid">
@@ -305,7 +299,7 @@
                   <p class="field-error" id="err-nc-proses"></p>
                 </div>
 
-                <!-- 5. CAPAIAN (Desimal titik + tombol "." + akhiran dinamis dari SATUAN) -->
+                <!-- 5. CAPAIAN -->
                 <div class="form-group">
                   <label for="nc-capaian" class="form-label">CAPAIAN</label>
                   <div class="decimal-row">
@@ -327,7 +321,7 @@
                   <p class="field-error" id="err-nc-jam"></p>
                 </div>
 
-                <!-- 7. WAKTU BREAK -->
+                <!-- 7. WAKTU BREAK (Opsional) -->
                 <div class="form-group">
                   <label for="nc-break" class="form-label">WAKTU BREAK</label>
                   <div class="input-suffix-wrap">
@@ -337,7 +331,7 @@
                   <p class="field-error" id="err-nc-break"></p>
                 </div>
 
-                <!-- 8. KETERANGAN BREAK -->
+                <!-- 8. KETERANGAN BREAK (Opsional) -->
                 <div class="form-group">
                   <label for="nc-ket-break" class="form-label">KETERANGAN BREAK</label>
                   <div class="combobox" data-field="nc-ket-break">
@@ -359,7 +353,7 @@
             </form>
           </div>
 
-          <!-- FORM CUTTING (Gambar 3 -> po_cutting) -->
+          <!-- FORM CUTTING (po_cutting) -->
           <div id="card-cutting" class="form-card hidden">
             <form id="form-cutting" novalidate>
               <div class="form-grid">
@@ -379,7 +373,7 @@
                   <p class="field-error" id="err-ct-operator"></p>
                 </div>
 
-                <!-- 3. LINE (pengganti MEJA) -->
+                <!-- 3. LINE -->
                 <div class="form-group">
                   <label for="ct-line" class="form-label">LINE</label>
                   <div class="combobox" data-field="ct-line">
@@ -399,7 +393,7 @@
                   <p class="field-error" id="err-ct-proses"></p>
                 </div>
 
-                <!-- 5. TOTAL GELAR (Desimal titik + tombol "." + akhiran dinamis dari SATUAN) -->
+                <!-- 5. TOTAL GELAR -->
                 <div class="form-group">
                   <label for="ct-total-gelar" class="form-label">TOTAL GELAR</label>
                   <div class="decimal-row">
@@ -422,10 +416,39 @@
                   <p class="field-error" id="err-ct-mp"></p>
                 </div>
 
-                <!-- 7. CAPAIAN (Terkunci readonly, tanpa satuan, TOTAL GELAR / MP PER MEJA) -->
+                <!-- 7. CAPAIAN -->
                 <div class="form-group">
                   <label for="ct-capaian" class="form-label">CAPAIAN</label>
                   <input type="text" id="ct-capaian" class="form-input form-input--locked" placeholder="Otomatis: Total Gelar ÷ MP per Meja" readonly aria-readonly="true">
+                </div>
+
+                <!-- 8. JAM KE- (sama seperti Non Cutting) -->
+                <div class="form-group">
+                  <label for="ct-jam" class="form-label">JAM KE-</label>
+                  <select id="ct-jam" class="form-select">
+                    <option value="">Pilih jam kerja...</option>
+                  </select>
+                  <p class="field-error" id="err-ct-jam"></p>
+                </div>
+
+                <!-- 9. WAKTU BREAK (Opsional, sama seperti Non Cutting) -->
+                <div class="form-group">
+                  <label for="ct-break" class="form-label">WAKTU BREAK</label>
+                  <div class="input-suffix-wrap">
+                    <input type="text" id="ct-break" class="form-input form-input--has-suffix" inputmode="numeric" placeholder="0" autocomplete="off">
+                    <span class="input-suffix">Menit</span>
+                  </div>
+                  <p class="field-error" id="err-ct-break"></p>
+                </div>
+
+                <!-- 10. KETERANGAN BREAK (Opsional, sama seperti Non Cutting) -->
+                <div class="form-group">
+                  <label for="ct-ket-break" class="form-label">KETERANGAN BREAK</label>
+                  <div class="combobox" data-field="ct-ket-break">
+                    <input type="text" id="ct-ket-break" class="form-input combobox-input" placeholder="Cari keterangan break..." autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list">
+                    <ul class="combobox-list hidden" role="listbox"></ul>
+                  </div>
+                  <p class="field-error" id="err-ct-ket-break"></p>
                 </div>
               </div>
 
@@ -442,7 +465,7 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- MENU 2: TC ACTIONS (Gambar 4 -> tc_input)                       -->
+        <!-- MENU 2: TC ACTIONS (tc_input)                                   -->
         <!-- =============================================================== -->
         <section id="page-tc-actions" class="page-section hidden" aria-labelledby="tc-page-title">
           <div class="page-header">
